@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Hey</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Sterne */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Text */
+.textbox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    font-size: 30px;
+    text-align: center;
+    opacity: 0;
+    transition: all 1s ease;
+    text-shadow: 0 0 10px #fff, 0 0 25px #ff66cc;
+}
+
+.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIX: Canvas hinzugefügt -->
+<canvas id="bg"></canvas>
+
+<div class="textbox" id="text"></div>
+
+<script>
+/* Sterne */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+/* FIX: Resize */
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+let stars = [];
+
+for (let i = 0; i < 180; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.3 + 0.1
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(s => {
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+        s.y += s.speed;
+        if (s.y > canvas.height) s.y = 0;
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* TEXT */
+const lines = [
+    "hey 🙂",
+    "bitte ließ alles vor was ich jetzt schreibe! 🙈",
+    "",
+    "warte kurz 👀",
+    "bitte nicht direkt weg klicken 😭",
+    "",
+    "ich wollte einfach irgendwas machen ✨",
+    "",
+    "nicht einfach nur schreiben 💬",
+    "",
+    "also hab ich bisschen rumprobiert 💻",
+    "",
+    "und das hier ist dabei rausgekommen 😅",
+    "",
+    "ja ist maybe unnötig 🤷‍♀️",
+    "",
+    "aber irgendwie auch nicht 😌",
+    "",
+    "weil...",
+    "",
+    "sowas macht man nicht einfach für jeden 🙂",
+    "",
+    "und ja ich weiß",
+    "ist jetzt nix krasses 😭",
+    "",
+    "aber trotzdem",
+    "",
+    "hab ich mir mühe gegeben ✨",
+    "",
+    "einfach damit du das hier siehst 👀",
+    "",
+    "und vielleicht kurz stehen bleibst",
+    "",
+    "und dir denkst",
+    "",
+    "\"hä warum hat sie das gemacht\" 😭",
+    "",
+    "aber ja",
+    "",
+    "ich fand die idee irgendwie schön 😌",
+    "",
+    "weil es halt bisschen anders ist",
+    "",
+    "nicht einfach nur text",
+    "",
+    "sondern sowas hier ✨",
+    "",
+    "und am ende geht’s eigentlich nur darum",
+    "",
+    "dir zu sagen",
+    "",
+    "Leck Eier 🔥",
+    "",
+    "Nein Spaß, ich wollte dir sagen...",
+    "",
+    "dass du mir wichtig bist 🙂",
+    "",
+    "auf meine art",
+    "",
+    "nicht kitschig 🫠",
+    "",
+    "nicht übertrieben",
+    "",
+    "einfach ehrlich 😌",
+    "",
+    "also ja...",
+    "",
+    "das hier war nur für dich 🫶",
+    "",
+    "Meow😸",
+    "",
+    "💕"
+];
+
+let i = 0;
+const text = document.getElementById("text");
+
+function showText() {
+    if (i < lines.length) {
+        text.classList.remove("show");
+
+        setTimeout(() => {
+            text.textContent = lines[i];
+            text.classList.add("show");
+            i++;
+        }, 400);
+
+        setTimeout(showText, 2200);
+    }
+}
+
+setTimeout(showText, 1000);
+</script>
+
+</body>
+</html>
